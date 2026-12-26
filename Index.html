@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COFFEE WORLD | Premium Cafe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+background:#080808;
+color:white;
+font-family:'Poppins',sans-serif;
+}
+
+:root{
+--gold:#d6b15e;
+--dark:#111;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 8%;
+background:#080808;
+position:sticky;
+top:0;
+z-index:999;
+border-bottom:1px solid #705923;
+}
+
+.logo{
+font-family:'Cormorant Garamond',serif;
+font-size:34px;
+color:var(--gold);
+letter-spacing:3px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+margin-left:22px;
+font-size:13px;
+transition:.3s;
+}
+
+nav a:hover{color:var(--gold)}
+
+.hero{
+min-height:90vh;
+display:flex;
+align-items:center;
+padding:8%;
+background:
+linear-gradient(90deg,#000 5%,#000b 50%,transparent),
+url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1800')
+center/cover;
+}
+
+.hero-content{max-width:650px}
+
+.small-title{
+color:var(--gold);
+letter-spacing:6px;
+font-size:13px;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(55px,9vw,105px);
+line-height:1;
+margin-bottom:25px;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+color:#ddd;
+line-height:2;
+font-size:16px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 35px;
+background:var(--gold);
+color:#080808;
+text-decoration:none;
+font-size:13px;
+font-weight:600;
+margin-top:30px;
+border:none;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+background:white;
+transform:translateY(-3px);
+}
+
+section{padding:100px 8%}
+
+.heading{text-align:center;margin-bottom:55px}
+
+.heading h2{
+font-family:'Cormorant Garamond',serif;
+font-size:55px;
+color:var(--gold);
+}
+
+.heading p{color:#999;margin-top:10px}
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:50px;
+}
+
+.about img{
+width:100%;
+height:420px;
+object-fit:cover;
+}
+
+.about h2{
+font-family:'Cormorant Garamond',serif;
+font-size:50px;
+color:var(--gold);
+}
+
+.about p{
+color:#bbb;
+line-height:2;
+margin-top:20px;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:25px;
+}
+
+.card{
+background:#141414;
+border:1px solid #302719;
+transition:.4s;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:var(--gold);
+}
+
+.card img{
+width:100%;
+height:210px;
+object-fit:cover;
+}
+
+.card-content{padding:22px}
+
+.card h3{
+font-family:'Cormorant Garamond',serif;
+font-size:27px;
+color:var(--gold);
+}
+
+.card p{
+color:#999;
+font-size:13px;
+margin:10px 0;
+}
+
+.price{
+font-size:18px;
+color:white;
+}
+
+.card button{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:var(--gold);
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+.offers{
+background:
+linear-gradient(#000c,#000c),
+url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400')
+center/cover;
+text-align:center;
+}
+
+.offers h2{
+font-family:'Cormorant Garamond',serif;
+font-size:55px;
+color:var(--gold);
+}
+
+.offer-items{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin-top:40px;
+}
+
+.offer{
+padding:35px;
+border:1px solid var(--gold);
+background:#101010dd;
+min-width:220px;
+}
+
+.offer h3{
+font-size:38px;
+color:var(--gold);
+}
+
+.offer p{color:#ccc;margin-top:10px}
+
+.cart-box{
+max-width:850px;
+margin:auto;
+padding:35px;
+background:#141414;
+border:1px solid #725a25;
+}
+
+.cart-row{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:15px 0;
+border-bottom:1px solid #333;
+}
+
+.remove{
+background:#a22;
+color:white;
+border:0;
+padding:5px 10px;
+cursor:pointer;
+}
+
+.total{
+margin-top:25px;
+line-height:2.2;
+}
+
+.total strong{color:var(--gold)}
+
+.member{
+text-align:center;
+background:#12100c;
+border:1px solid var(--gold);
+padding:55px 20px;
+}
+
+.member h2{
+font-family:'Cormorant Garamond',serif;
+font-size:50px;
+color:var(--gold);
+}
+
+.member p{
+color:#bbb;
+margin-top:15px;
+line-height:2;
+}
+
+.contact{
+text-align:center;
+background:#111;
+line-height:2.5;
+}
+
+.contact h2{
+font-family:'Cormorant Garamond',serif;
+font-size:50px;
+color:var(--gold);
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:var(--gold);
+border-top:1px solid #493b1d;
+}
+
+@media(max-width:750px){
+header{flex-direction:column;gap:15px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+nav a{margin:0}
+.about{grid-template-columns:1fr}
+section{padding:70px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">COFFEE WORLD</div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#about">ABOUT</a>
+<a href="#menu">MENU</a>
+<a href="#offers">OFFERS</a>
+<a href="#cart">CART</a>
+<a href="#contact">CONTACT</a>
+</nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+<div class="hero-content">
+<div class="small-title">WELCOME TO OUR LUXURY CAFE</div>
+<h1>THE ART OF <span>COFFEE</span></h1>
+<p>
+Discover a world of premium coffee, delicious food
+and unforgettable experiences.
+Your special moments begin here.
+</p>
+<a href="#menu" class="btn">DISCOVER OUR MENU</a>
+</div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="about">
+<img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900" alt="Luxury Cafe">
+<div>
+<div class="small-title">OUR STORY</div>
+<h2>A Place Beyond Coffee</h2>
+<p>
+Coffee World is more than a coffee shop.
+It is a destination for people who love quality,
+luxury and beautiful experiences.
+</p>
+<p>
+Enjoy our premium drinks, fresh food,
+beautiful atmosphere and friendly service.
+</p>
+<a href="#menu" class="btn">EXPLORE MENU</a>
+</div>
+</div>
+</section>
+
+<!-- MENU -->
+
+<section id="menu">
+<div class="heading">
+<h2>Our Signature Menu</h2>
+<p>Premium Taste. Perfect Moments.</p>
+</div>
+
+<div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- OFFERS -->
+
+<section class="offers" id="offers">
+<h2>Exclusive Golden Offers</h2>
+<p>More Food. More Happiness.</p>
+
+<div class="offer-items">
+<div class="offer">
+<h3>5% OFF</h3>
+<p>When you order 3 or 4 items</p>
+</div>
+
+<div class="offer">
+<h3>10% OFF</h3>
+<p>When you order 5 or more items</p>
+</div>
+</div>
+</section>
+
+<!-- CART -->
+
+<section id="cart">
+<div class="heading">
+<h2>Your Order</h2>
+<p>Enjoy a simple and easy ordering experience.</p>
+</div>
+
+<div class="cart-box">
+<div id="cartItems">Your cart is empty.</div>
+
+<div class="total">
+<p>Subtotal: LKR <span id="subtotal">0</span></p>
+<p>Discount: LKR <span id="discount">0</span></p>
+<strong>Grand Total: LKR <span id="grandTotal">0</span></strong>
+</div>
+
+<button class="btn" onclick="orderNow()">
+ORDER VIA WHATSAPP
+</button>
+</div>
+</section>
+
+<!-- MEMBERSHIP -->
+
+<section>
+<div class="member">
+<h2>Golden Member Club</h2>
+<p>
+Become a regular Coffee World customer and enjoy
+special monthly gifts, exclusive discounts and
+surprise rewards.
+</p>
+<a href="https://wa.me/94750559277" class="btn">
+JOIN OUR CLUB
+</a>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+<h2>Visit Coffee World</h2>
+<p>Mathrsa lane,Sinna Kinniya,Kinniya-02</p>
+<p>Phone: 0750559277</p>
+<p>Luxury Coffee. Beautiful Memories.</p>
+<a href="https://wa.me/94750559277" class="btn">
+CONTACT US
+</a>
+</section>
+
+<footer>
+<p>© 2026 COFFEE WORLD</p>
+<p>Designed For Coffee Lovers</p>
+</footer>
+
+<script>
+
+const products=[
+{
+name:"Espresso",
+price:349,
+image:"https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600"
+},
+{
+name:"Cappuccino",
+price:399,
+image:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600"
+},
+{
+name:"Caramel Latte",
+price:499,
+image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600"
+},
+{
+name:"Iced Coffee",
+price:499,
+image:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600"
+},
+{
+name:"Chocolate Cake",
+price:499,
+image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
+},
+{
+name:"Cheese Burger",
+price:799,
+image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+},
+{
+name:"Club Sandwich",
+price:499,
+image:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600"
+},
+{
+name:"French Fries",
+price:799,
+image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600"
+}
+];
+
+let cart=[];
+
+const grid=document.getElementById("menuGrid");
+
+products.forEach((p,i)=>{
+grid.innerHTML+=`
+<div class="card">
+<img src="${p.image}" alt="${p.name}">
+<div class="card-content">
+<h3>${p.name}</h3>
+<p>Freshly prepared with premium ingredients.</p>
+<div class="price">LKR ${p.price}</div>
+<button onclick="add(${i})">ADD TO CART +</button>
+</div>
+</div>`;
+});
+
+function add(i){
+let item=cart.find(x=>x.name===products[i].name);
+if(item)item.qty++;
+else cart.push({...products[i],qty:1});
+render();
+}
+
+function removeItem(i){
+cart.splice(i,1);
+render();
+}
+
+function render(){
+let html="";
+let subtotal=0;
+let quantity=0;
+
+cart.forEach((item,i)=>{
+let cost=item.price*item.qty;
+subtotal+=cost;
+quantity+=item.qty;
+
+html+=`
+<div class="cart-row">
+<span>${item.name} × ${item.qty}</span>
+<span>LKR ${cost}</span>
+<button class="remove" onclick="removeItem(${i})">X</button>
+</div>`;
+});
+
+document.getElementById("cartItems").innerHTML=
+html||"Your cart is empty.";
+
+let discount=quantity>=5?subtotal*.10:
+quantity>=3?subtotal*.05:0;
+
+document.getElementById("subtotal").innerText=
+subtotal.toFixed(2);
+
+document.getElementById("discount").innerText=
+discount.toFixed(2);
+
+document.getElementById("grandTotal").innerText=
+(subtotal-discount).toFixed(2);
+}
+
+function orderNow(){
+
+if(cart.length===0){
+alert("Please add products first!");
+return;
+}
+
+let subtotal=cart.reduce((s,p)=>s+p.price*p.qty,0);
+let quantity=cart.reduce((s,p)=>s+p.qty,0);
+
+let discount=quantity>=5?subtotal*.10:
+quantity>=3?subtotal*.05:0;
+
+let message="Hello Coffee World! My Order:\n\n";
+
+cart.forEach(p=>{
+message+=p.name+" x "+p.qty+
+" = LKR "+(p.price*p.qty)+"\n";
+});
+
+message+="\nSubtotal: LKR "+subtotal;
+message+="\nDiscount: LKR "+discount.toFixed(2);
+message+="\nTotal: LKR "+(subtotal-discount).toFixed(2);
+message+="\n\nPlease confirm my order.";
+
+window.open(
+"https://wa.me/94750559277?text="+
+encodeURIComponent(message),
+"_blank"
+);
+}
+
+</script>
+
+</body>
+</html>

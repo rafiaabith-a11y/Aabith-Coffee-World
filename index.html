@@ -295,6 +295,102 @@ font-size:50px;
 color:var(--gold);
 }
 
+.inquiry{
+background:#12100c;
+border-top:1px solid #493b1d;
+border-bottom:1px solid #493b1d;
+text-align:center;
+}
+
+.inquiry h2{
+font-family:'Cormorant Garamond',serif;
+font-size:50px;
+color:var(--gold);
+}
+
+.inquiry > p{
+color:#bbb;
+margin:8px 0 35px;
+}
+
+.inquiry-form{
+max-width:760px;
+margin:auto;
+text-align:left;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:22px;
+}
+
+.form-group{
+display:flex;
+flex-direction:column;
+gap:9px;
+}
+
+.form-group.address-field{
+grid-column:1/-1;
+}
+
+.form-group label{
+color:#eee;
+font-size:14px;
+font-weight:500;
+}
+
+.form-group input,
+.form-group textarea{
+width:100%;
+border:1px solid #725a25;
+border-radius:2px;
+background:#080808;
+color:white;
+font-family:'Poppins',sans-serif;
+font-size:14px;
+outline:none;
+transition:.3s;
+}
+
+.form-group input{
+height:48px;
+padding:0 14px;
+}
+
+.form-group textarea{
+min-height:120px;
+resize:vertical;
+padding:13px 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+border-color:var(--gold);
+box-shadow:0 0 0 2px rgba(214,177,94,.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder{
+color:#777;
+}
+
+.submit-field{
+grid-column:1/-1;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.submit-field .btn{
+margin-top:5px;
+}
+
+.confirmation{
+min-height:24px;
+margin-top:14px;
+color:var(--gold);
+font-weight:500;
+}
+
 footer{
 text-align:center;
 padding:30px;
@@ -308,6 +404,10 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 nav a{margin:0}
 .about{grid-template-columns:1fr}
 section{padding:70px 6%}
+.inquiry-form{grid-template-columns:1fr}
+.form-group.address-field,
+.submit-field{grid-column:auto}
+.inquiry h2{font-size:44px}
 }
 </style>
 </head>
@@ -411,7 +511,7 @@ beautiful atmosphere and friendly service.
 </div>
 
 <button class="btn" onclick="orderNow()">
-ORDER VIA WHATSAPP
+ORDER VIA  TSAPP
 </button>
 </div>
 </section>
@@ -442,6 +542,38 @@ JOIN OUR CLUB
 <a href="https://wa.me/94750559277" class="btn">
 CONTACT US
 </a>
+</section>
+
+<!-- CUSTOMER INQUIRY -->
+
+<section class="inquiry" id="inquiry">
+<h2>Customer Inquiry</h2>
+<p>Share your details and we will get in touch with you.</p>
+
+<form class="inquiry-form" id="inquiryForm" novalidate>
+<input type="hidden" name="access_key" value="6b2cef3a-b6f1-4e3a-ae1d-4778ee60d3a4">
+<input type="hidden" name="subject" value="New Customer Inquiry - Coffee World">
+<input type="hidden" name="from_name" value="Coffee World Website">
+<div class="form-group">
+<label for="fullName">Full Name</label>
+<input type="text" id="fullName" name="full_name" placeholder="Enter your full name" required>
+</div>
+
+<div class="form-group">
+<label for="contactNumber">Contact Number</label>
+<input type="tel" id="contactNumber" name="contact_number" placeholder="e.g. 0750559277" pattern="[+]?[0-9 ()-]{7,20}" required>
+</div>
+
+<div class="form-group address-field">
+<label for="address">Address</label>
+<textarea id="address" name="address" placeholder="Enter your address" required></textarea>
+</div>
+
+<div class="submit-field">
+<button type="submit" class="btn">Submit</button>
+<p class="confirmation" id="confirmationMessage" role="status" aria-live="polite"></p>
+</div>
+</form>
 </section>
 
 <footer>
@@ -588,6 +720,56 @@ encodeURIComponent(message),
 "_blank"
 );
 }
+
+const inquiryForm=document.getElementById("inquiryForm");
+
+inquiryForm.addEventListener("submit",function(event){
+event.preventDefault();
+
+const fullName=document.getElementById("fullName");
+const contactNumber=document.getElementById("contactNumber");
+const address=document.getElementById("address");
+const confirmation=document.getElementById("confirmationMessage");
+const submitButton=inquiryForm.querySelector('button[type="submit"]');
+
+const phoneDigits=contactNumber.value.replace(/\D/g,"");
+
+if(fullName.value.trim()==="" ||
+contactNumber.value.trim()==="" ||
+address.value.trim()==="" ||
+phoneDigits.length<7 ||
+phoneDigits.length>15){
+confirmation.textContent="Please enter a valid name, phone number and address.";
+confirmation.style.color="#d6b15e";
+return;
+}
+
+submitButton.disabled=true;
+submitButton.textContent="Submitting...";
+confirmation.textContent="Sending your inquiry...";
+
+fetch("https://api.web3forms.com/submit",{
+method:"POST",
+body:new FormData(inquiryForm)
+})
+.then(async function(response){
+const result=await response.json();
+if(!response.ok || !result.success){
+throw new Error(result.message || "Submission failed");
+}
+confirmation.style.color="#d6b15e";
+confirmation.textContent="Thank you! Your inquiry has been submitted successfully.";
+inquiryForm.reset();
+})
+.catch(function(){
+confirmation.style.color="#d6b15e";
+confirmation.textContent="We could not submit your inquiry. Please try again.";
+})
+.finally(function(){
+submitButton.disabled=false;
+submitButton.textContent="Submit";
+});
+});
 
 </script>
 
